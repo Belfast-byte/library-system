@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>读者登录 - 图书管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="auth-shell">
+    <section class="auth-panel">
+        <h1>图书管理系统</h1>
+        <p class="muted">读者入口</p>
+        <form method="post" th:action="@{/login}" class="stack">
+            <label>学号/工号
+                <input name="studentId" value="20260001" required>
+            </label>
+            <label>密码
+                <input name="password" type="password" value="123456" required>
+            </label>
+            <p class="error" th:if="${error}" th:text="${error}"></p>
+            <button type="submit">登录</button>
+        </form>
+        <a th:href="@{/admin/login}">管理员登录</a>
+    </section>
+</main>
+</body>
+</html>

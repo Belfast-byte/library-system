@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${book.title}">图书详情</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="fragments :: topbar"></div>
+<main class="page narrow">
+    <p class="notice" th:if="${message}" th:text="${message}"></p>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <section class="detail">
+        <h1 th:text="${book.title}">书名</h1>
+        <dl>
+            <dt>ISBN</dt><dd th:text="${book.isbn}">ISBN</dd>
+            <dt>作者</dt><dd th:text="${book.author}">作者</dd>
+            <dt>出版社</dt><dd th:text="${book.publisher}">出版社</dd>
+            <dt>分类</dt><dd th:text="${book.category}">分类</dd>
+            <dt>库存</dt><dd th:text="${book.currentStock + '/' + book.totalStock}">库存</dd>
+        </dl>
+        <form method="post" th:action="@{/borrow}">
+            <input type="hidden" name="bookId" th:value="${book.bookId}">
+            <button type="submit" th:disabled="${book.currentStock <= 0}">借阅</button>
+        </form>
+        <a th:href="@{/books}">返回图书列表</a>
+    </section>
+</main>
+</body>
+</html>

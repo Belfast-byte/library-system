@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.library.mapper.BorrowRecordMapper">
+    <select id="countOpenByReader" resultType="int">
+        SELECT COUNT(*)
+        FROM borrow_record
+        WHERE reader_id = #{readerId}
+          AND status = 0
+    </select>
+
+    <insert id="insert" parameterType="BorrowRecord" useGeneratedKeys="true" keyProperty="recordId">
+        INSERT INTO borrow_record(reader_id, book_id, due_date, status)
+        VALUES (#{readerId}, #{bookId}, #{dueDate}, 0)
+    </insert>
+
+    <select id="findById" resultType="BorrowRecord">
+        SELECT record_id, reader_id, book_id, borrow_date, due_date, return_date, status
+        FROM borrow_record
+        WHERE record_id = #{recordId}
+    </select>
+
+    <select id="findOpen" resultType="BorrowRecord">
+        SELECT record_id, reader_id, book_id, borrow_date, due_date, return_date, status
+        FROM borrow_record
+        WHERE reader_id = #{readerId}
+          AND book_id = #{bookId}
+          AND status = 0
+        ORDER BY borrow_date DESC
+        LIMIT 1
+    </select>
+
+    <update id="markReturned">
+        UPDATE borrow_record
+        SET status = 1,
+            return_date = CURRENT_TIMESTAMP
+        WHERE record_id = #{recordId}
+          AND status = 0
+    </update>
+
+    <select id="listByReader" resultType="BorrowRecord">
+        SELECT br.record_id, br.reader_id, br.book_id, b.title,
+               br.borrow_date, br.due_date, br.return_date, br.status
+        FROM borrow_record br
+        JOIN book b ON b.book_id = br.book_id
+        WHERE br.reader_id = #{readerId}
+        ORDER BY br.borrow_date DESC
+    </select>
+
+    <select id="listAll" resultType="BorrowRecord">
+        SELECT br.record_id, br.reader_id, br.book_id, r.name AS reader_name, b.title,
+               br.borrow_date, br.due_date, br.return_date, br.status
+        FROM borrow_record br
+        JOIN reader r ON r.reader_id = br.reader_id
+        JOIN book b ON b.book_id = br.book_id
+        ORDER BY br.borrow_date DESC
+    </select>
+</mapper>

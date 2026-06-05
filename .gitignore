@@ -1,0 +1,10 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.class
+*.log
+*.db
+*.db-*
+/.mvn/wrapper/maven-wrapper.jar
+.claude/

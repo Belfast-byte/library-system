@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="topbar" th:fragment="topbar">
+    <div>
+        <strong>图书管理系统</strong>
+        <span class="muted" th:text="${session.displayName}">用户</span>
+    </div>
+    <nav>
+        <a th:href="@{/books}" th:if="${session.role == 'reader'}">图书</a>
+        <a th:href="@{/records}" th:if="${session.role == 'reader'}">我的借阅</a>
+        <a th:href="@{/admin/records}" th:if="${session.role == 'admin'}">管理台</a>
+        <a th:href="@{/admin/books/new}" th:if="${session.role == 'admin'}">图书上架</a>
+        <form method="post" th:action="@{/logout}">
+            <button class="ghost" type="submit">退出</button>
+        </form>
+    </nav>
+</header>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>我的借阅记录</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="fragments :: topbar"></div>
+<main class="page">
+    <p class="notice" th:if="${message}" th:text="${message}"></p>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <h1>我的借阅记录</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>图书</th><th>借阅时间</th><th>应还时间</th><th>状态</th><th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="record : ${records}">
+            <td th:text="${record.title}">书名</td>
+            <td th:text="${#temporals.format(record.borrowDate, 'yyyy-MM-dd HH:mm')}">借阅</td>
+            <td th:text="${#temporals.format(record.dueDate, 'yyyy-MM-dd HH:mm')}">应还</td>
+            <td th:text="${record.status == 0 ? '借阅中' : '已归还'}">状态</td>
+            <td>
+                <form method="post" th:if="${record.status == 0}" th:action="@{/return}">
+                    <input type="hidden" name="bookId" th:value="${record.bookId}">
+                    <button type="submit">归还</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

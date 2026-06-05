@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.library.mapper.BookMapper">
+    <select id="search" resultType="Book">
+        SELECT book_id, isbn, title, author, publisher, category, total_stock, current_stock, on_date
+        FROM book
+        WHERE title LIKE CONCAT('%', #{keyword}, '%')
+           OR author LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY title
+    </select>
+
+    <select id="list" resultType="Book">
+        SELECT book_id, isbn, title, author, publisher, category, total_stock, current_stock, on_date
+        FROM book
+        <where>
+            <if test="category != null and category != ''">
+                category = #{category}
+            </if>
+        </where>
+        ORDER BY book_id
+    </select>
+
+    <select id="findById" resultType="Book">
+        SELECT book_id, isbn, title, author, publisher, category, total_stock, current_stock, on_date
+        FROM book
+        WHERE book_id = #{bookId}
+    </select>
+
+    <insert id="insert" parameterType="Book" useGeneratedKeys="true" keyProperty="bookId">
+        INSERT INTO book(isbn, title, author, publisher, category, total_stock, current_stock)
+        VALUES (#{isbn}, #{title}, #{author}, #{publisher}, #{category}, #{totalStock}, #{currentStock})
+    </insert>
+
+    <update id="decreaseStockIfAvailable">
+        UPDATE book
+        SET current_stock = current_stock - 1
+        WHERE book_id = #{bookId}
+          AND current_stock &gt; 0
+    </update>
+
+    <update id="increaseStock">
+        UPDATE book
+        SET current_stock = current_stock + 1
+        WHERE book_id = #{bookId}
+          AND current_stock &lt; total_stock
+    </update>
+</mapper>

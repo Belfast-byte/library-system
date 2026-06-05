@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>系统提示</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="auth-shell">
+    <section class="auth-panel">
+        <h1>系统提示</h1>
+        <p class="error" th:text="${error}">服务暂不可用，请稍后重试</p>
+        <a th:href="@{/login}">返回登录</a>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>管理台</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="fragments :: topbar"></div>
+<main class="page">
+    <p class="notice" th:if="${message}" th:text="${message}"></p>
+    <h1>库存盘点</h1>
+    <table>
+        <thead>
+        <tr><th>书名</th><th>作者</th><th>分类</th><th>库存</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="book : ${books}">
+            <td th:text="${book.title}">书名</td>
+            <td th:text="${book.author}">作者</td>
+            <td th:text="${book.category}">分类</td>
+            <td th:text="${book.currentStock + '/' + book.totalStock}">库存</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h1>借阅流水</h1>
+    <table>
+        <thead>
+        <tr><th>读者</th><th>图书</th><th>借阅时间</th><th>归还时间</th><th>状态</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="record : ${records}">
+            <td th:text="${record.readerName}">读者</td>
+            <td th:text="${record.title}">图书</td>
+            <td th:text="${#temporals.format(record.borrowDate, 'yyyy-MM-dd HH:mm')}">借阅</td>
+            <td th:text="${record.returnDate == null ? '-' : #temporals.format(record.returnDate, 'yyyy-MM-dd HH:mm')}">归还</td>
+            <td th:text="${record.status == 0 ? '借阅中' : '已归还'}">状态</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

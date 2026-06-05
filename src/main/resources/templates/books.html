@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>图书检索</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="fragments :: topbar"></div>
+<main class="page">
+    <section class="toolbar">
+        <form method="get" th:action="@{/books}" class="search-form">
+            <input name="keyword" placeholder="按书名或作者搜索" th:value="${keyword}">
+            <button type="submit">搜索</button>
+        </form>
+        <form method="get" th:action="@{/books}" class="search-form compact">
+            <select name="category">
+                <option value="">全部分类</option>
+                <option value="计算机">计算机</option>
+                <option value="编程">编程</option>
+                <option value="数据库">数据库</option>
+                <option value="网络">网络</option>
+            </select>
+            <button type="submit">筛选</button>
+        </form>
+    </section>
+
+    <section class="grid">
+        <article class="book-card" th:each="book : ${books}">
+            <h2 th:text="${book.title}">书名</h2>
+            <p th:text="${book.author}">作者</p>
+            <p class="muted" th:text="${book.publisher}">出版社</p>
+            <div class="stock">
+                <span>库存</span>
+                <strong th:text="${book.currentStock + '/' + book.totalStock}">0/0</strong>
+            </div>
+            <a class="button-link" th:href="@{/books/{id}(id=${book.bookId})}">查看详情</a>
+        </article>
+    </section>
+</main>
+</body>
+</html>
